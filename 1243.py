@@ -1,4 +1,5 @@
 import random
+import copy
 
 class Item:
     def __init__(self, name, value, chance, heal=0, bonus=0):
@@ -127,15 +128,46 @@ M5 = Monster("Стражник", 160, 840, 0.2, 2, 300, [I2, I3, W2, A3], 200, 4
 M6 = Monster("Личный гвардеец Дракона", 240, 1400, 0.3, 2, 500, [I3, W4, A3], 400, 700)
 M7 = Monster("Дракон", 400, 5000, 0.2, 3, 200, [W3], 3500, 4000)
 
-P1 = Player("Qwerty123", 1000, 0.2, 2, [], 19, W1, A1, 250)
+P1 = Player("Qwerty123", 1000, 0.2, 2, [I1], 19, W1, A1, 250)
 
-enemyderevnya = random.choice([M1, M2, M3])
-enemylug = random.choice ([M3, M4]) 
-enemyzamok1 = M5
-enemyzamok2 = M6
-enemyzamok3 = M7
+enemy = random.choice([M1, M2, M3, M4, M5, M6, M7])
 igrok = P1
 personaj = C1
 
+name = input("Введите имя: ")
+
+print(f"\nДобро пожаловать {name}!")
+
 while igrok.hp > 0:
-    pass
+    print(f"\nПеред вами {enemy.name}!")
+    print("1. Атаковать")
+    print("2. Статы")
+    print("3. Статы противника")
+    print("0. Выйти")
+
+    choice = input("Выберите действие: ")
+
+    if choice == "1":
+        igrok.attack(enemy)
+        print(f"Вы ударили {enemy.name}! Осталось HP: {max(0, enemy.hp)}")
+        if enemy.hp <= 0:
+            loot = enemy.dropsystem()
+            igrok.money += enemy.moneydrop()
+            igrok.inventory.extend(loot)
+            print(f"Победа! Выпало: {loot}")
+            enemy = copy.deepcopy(random.choice([M1, M2, M3, M4, M5, M6, M7]))
+        else:
+            enemy.attack(igrok)
+            print(f"{enemy.name} бьёт в ответ! Ваше HP: {igrok.hp}")
+    elif choice == "2":
+        print(igrok)
+    elif choice == "3":
+        print(enemy)
+    elif choice == "0":
+        print("Выход из игры.")
+        break
+    else:
+        print("Неверный выбор")
+
+if igrok.hp <= 0:
+    print("Вы проиграли!")
