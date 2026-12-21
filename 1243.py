@@ -128,7 +128,7 @@ M5 = Monster("Стражник", 160, 840, 0.2, 2, 300, [I2, I3, W2, A3], 200, 4
 M6 = Monster("Личный гвардеец Дракона", 240, 1400, 0.3, 2, 500, [I3, W4, A3], 400, 700)
 M7 = Monster("Дракон", 400, 5000, 0.2, 3, 200, [W3], 3500, 4000)
 
-P1 = Player("Qwerty123", 1000, 0.2, 2, [I1], 19, W1, A1, 250)
+P1 = Player("Игрок", 1000, 0.2, 2, [I1], 19, W1, A1, 250)
 
 enemy = random.choice([M1, M2, M3, M4, M5, M6, M7])
 igrok = P1
@@ -143,16 +143,16 @@ while igrok.hp > 0:
     print("1. Атаковать")
     print("2. Статы")
     print("3. Статы противника")
+    print("4. Использовать зелье")
     print("0. Выйти")
 
     choice = input("Выберите действие: ")
 
     if choice == "1":
         igrok.attack(enemy)
-        print(f"Вы ударили {enemy.name}! Осталось HP: {max(0, enemy.hp)}")
+        print(f"Вы ударили {enemy.name}! Осталось HP: {enemy.hp}")
         if enemy.hp <= 0:
             loot = enemy.dropsystem()
-            igrok.money += enemy.moneydrop()
             igrok.inventory.extend(loot)
             print(f"Победа! Выпало: {loot}")
             enemy = copy.deepcopy(random.choice([M1, M2, M3, M4, M5, M6, M7]))
@@ -163,6 +163,9 @@ while igrok.hp > 0:
         print(igrok)
     elif choice == "3":
         print(enemy)
+    elif choice == "4":
+        I1.healing(igrok)
+        print(f"Вы выпили зелье. Ваше HP: {igrok.hp}")    
     elif choice == "0":
         print("Выход из игры.")
         break
